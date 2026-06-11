@@ -1,0 +1,19 @@
+# Tier 1 MVP: one game server (also serving the built client SPA) + coturn.
+# Run from the repo root:  docker compose -f infra/docker-compose.yml up --build
+services:
+  game:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    ports:
+      - "2567:2567"
+    environment:
+      - PORT=2567
+    restart: unless-stopped
+
+  coturn:
+    image: coturn/coturn:4.6
+    network_mode: host # TURN needs its relay port range; host mode is simplest single-node
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    restart: unless-stopped

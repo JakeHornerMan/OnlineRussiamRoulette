@@ -1,0 +1,19 @@
+{
+  "name": "russianroulette",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm -w server run dev",
+    "dev:client": "npm -w client run dev",
+    "test": "npm -w server run test",
+    "build": "npm -w client run build",
+    "build:app": "npm -w client run build:app",
+    "start": "npm -w server run start",
+    "smoke": "npm -w server run smoke"
+  }
+}
